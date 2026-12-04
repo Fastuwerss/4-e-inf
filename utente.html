@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Dati Utente</title>
+</head>
+<body>
+    <h2>1. Dati Utente</h2>
+    
+    Nome: <input type="text" id="nome"><br><br>
+    Cognome: <input type="text" id="cognome"><br><br>
+    Età: <input type="number" id="eta"><br><br>
+    Sesso: 
+    <select id="sesso">
+        <option value="Maschio">Maschio</option>
+        <option value="Femmina">Femmina</option>
+    </select><br><br>
+
+    <a href="spedizione.html" onclick="salva()">Avanti</a>
+
+    <script>
+        function salva() {
+            let dati = [
+                document.getElementById("nome").value,
+                document.getElementById("cognome").value,
+                document.getElementById("eta").value,
+                document.getElementById("sesso").value
+            ];
+
+            localStorage.setItem("utente", dati.join("|"));
+        }
+    </script>
+</body>
+</html>
