@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Riepilogo Dati</title>
+</head>
+<body>
+    <h2>4. Riepilogo Dati</h2>
+    
+    <div id="risultato"></div>
+    <br>
+    <a href="utente.html" onclick="ricomincia()">Cancella e Ricomincia</a>
+
+    <script>
+        let u = localStorage.getItem("utente").split("|");
+        let s = localStorage.getItem("spedizione").split("|");
+        let f = localStorage.getItem("fatturazione").split("|");
+
+        document.getElementById("risultato").innerHTML = 
+            "<h3>Dati Utente</h3>" +
+            "Nome: " + u[0] + "<br>" +
+            "Cognome: " + u[1] + "<br>" +
+            "Età: " + u[2] + "<br>" +
+            "Sesso: " + u[3] + "<br>" +
+
+            "<h3>Dati di Spedizione</h3>" +
+            "Indirizzo: " + s[0] + "<br>" +
+            "Città: " + s[1] + "<br>" +
+            "Nazione: " + s[2] + "<br>" +
+
+            "<h3>Dati di Fatturazione</h3>" +
+            "Indirizzo: " + f[0] + "<br>" +
+            "Città: " + f[1] + "<br>" +
+            "Nazione: " + f[2] + "<br>" +
+            "Codice Fiscale: " + f[3];
+
+        function ricomincia() {
+            localStorage.clear();
+        }
+    </script>
+</body>
+</html>
