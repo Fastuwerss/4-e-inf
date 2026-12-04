@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Dati Fatturazione</title>
+</head>
+<body>
+    <h2>3. Dati di Fatturazione</h2>
+
+    Indirizzo: <input type="text" id="indirizzo"><br><br>
+    Città: <input type="text" id="citta"><br><br>
+    Nazione: <input type="text" id="nazione"><br><br>
+    Codice Fiscale: <input type="text" id="cf"><br><br>
+
+    <a href="riepilogo.html" onclick="salva()">Vai al Riepilogo</a>
+
+    <script>
+        function salva() {
+            let dati = [
+                document.getElementById("indirizzo").value,
+                document.getElementById("citta").value,
+                document.getElementById("nazione").value,
+                document.getElementById("cf").value
+            ];
+
+            localStorage.setItem("fatturazione", dati.join("|"));
+        }
+    </script>
+</body>
+</html>
